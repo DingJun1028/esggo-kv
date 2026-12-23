@@ -208,7 +208,7 @@ program
     const env = { ...process.env };
     env.OA_SOUL = opts.soul;
     env.OA_KEY = opts.key;
-    env.OA_HOST = opts.host;
+    if (opts.host) env.OA_HOST = opts.host;
     env.OA_PORT = String(opts.port);
     if (opts.gateway) env.OA_GATEWAY = opts.gateway;
     if (!opts.verify) env.OA_NO_VERIFY = '1';

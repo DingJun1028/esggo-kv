@@ -24,6 +24,7 @@ if (hasFlag('--core')) cfg.initCore = true;
 if (process.env.OA_SOUL) cfg.soulName = process.env.OA_SOUL;
 if (process.env.OA_KEY) cfg.keyName = process.env.OA_KEY;
 if (process.env.OA_HOST) cfg.vpsHost = process.env.OA_HOST;
+if (!cfg.vpsHost && process.env.VPS_HOST) cfg.vpsHost = process.env.VPS_HOST;
 if (process.env.OA_PORT) cfg.vpsPort = Number(process.env.OA_PORT);
 if (process.env.OA_GATEWAY) cfg.gatewayUrl = process.env.OA_GATEWAY;
 if (process.env.OA_NO_VERIFY) cfg.verifyConnection = false;
@@ -33,7 +34,6 @@ if (process.env.OA_CORE) cfg.initCore = true;
   const result = await quickSummon({
     soulName: 'JunAiKey',
     keyName: '萬能元鑰',
-    vpsHost: '161.118.248.180',
     vpsPort: 8042,
     ...cfg,
   });

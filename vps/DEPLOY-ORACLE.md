@@ -205,6 +205,13 @@ docker compose -f docker-compose.prod.yml up -d --remove-orphans
 sudo /opt/scripts/esggo-autoupdate.sh
 ```
 
+> 遷移注意（host 保活腳本）：上述更新方法不會執行 `setup_keepalive`，既有安裝的
+> `/opt/scripts/oracle-keepalive.sh` 與舊 log 路徑不會自動改名，既有 cron 仍照舊運作。
+> 未遷移前，手動觸發與看日誌請用舊路徑（`/opt/scripts/oracle-keepalive.sh`、
+> `/var/log/oracle-keepalive.log`）；要遷移請重跑安裝腳本的 keepalive 設定，
+> 產生 `/opt/scripts/vps-keepalive.sh` 後再更新 crontab 條目至新路徑。
+> Compose `--remove-orphans` 只清容器，不改名 host 檔案。
+
 ### 備份與還原
 
 ```bash

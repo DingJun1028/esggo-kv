@@ -141,7 +141,7 @@ export class OASummon {
     this._config = {
       soulName: config?.soulName ?? 'JunAiKey',
       keyName: config?.keyName ?? '萬能元鑰',
-      vpsHost: config?.vpsHost ?? '161.118.248.180',
+      vpsHost: config?.vpsHost ?? process.env.VPS_HOST ?? '',
       vpsPort: config?.vpsPort ?? 8042,
       autoPurify: config?.autoPurify ?? true,
       verifyConnection: config?.verifyConnection ?? true,
@@ -316,6 +316,10 @@ export class OASummon {
   private async _entangle(): Promise<void> {
     const start = Date.now();
     this._stage = 'ENTANGLE';
+
+    if (this._config.verifyConnection && !this._config.gatewayUrl && !this._config.vpsHost) {
+      throw new Error('缺少探活目標：請設定 --host、VPS_HOST 或 --gateway（fail-closed，不使用固定主機預設）');
+    }
 
     const candidates: string[] = this._config.gatewayUrl
       ? [this._config.gatewayUrl]
